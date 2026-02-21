@@ -1,0 +1,39 @@
+### Test Authentication API
+
+# 1. Login (Get Token)
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@recouvra.com",
+  "password": "Admin123!"
+}
+
+###
+
+# 2. Get My Profile (requires token from step 1)
+# Replace YOUR_TOKEN_HERE with the token from login response
+GET http://localhost:5000/api/auth/me
+Authorization: Bearer YOUR_TOKEN_HERE
+
+###
+
+# 3. Get All Users (Admin only)
+GET http://localhost:5000/api/users
+Authorization: Bearer YOUR_TOKEN_HERE
+
+###
+
+# 4. Register New User
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "Agent",
+  "lastName": "Test",
+  "email": "agent@recouvra.com",
+  "password": "Agent123!",
+  "role": "agent",
+  "phone": "+33612345678",
+  "department": "Recouvrement"
+}
